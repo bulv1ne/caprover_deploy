@@ -13,4 +13,4 @@ requires = ["hatchling"]
 build-backend = "hatchling.build"
 
 [project.scripts]
-caprover-deploy = "caprover_python.__main__:main"
+caprover-deploy = "caprover_deploy.__main__:main"
