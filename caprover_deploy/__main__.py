@@ -35,19 +35,17 @@ def main():
     )
     response = retry_429(request_post)
     print(response.text)
-    response.raise_for_status()
 
 
 def retry_429(f):
     for sleep_time in sleep_times:
-        try:
-            return f()
-        except HTTPError as e:
-            if e.status_code == 429 and sleep_time >= 0:
-                print(f"Received HTTP Too Many Requests, sleeping for {sleep_time}")
-                time.sleep(sleep_time)
-                continue
-            raise e
+        response = f()
+        if response.status_code == 429 and sleep_time >= 0:
+            print(f"Received HTTP Too Many Requests, sleeping for {sleep_time}")
+            time.sleep(sleep_time)
+            continue
+        response.raise_for_status()
+        return response
 
 
 if __name__ == "__main__":
